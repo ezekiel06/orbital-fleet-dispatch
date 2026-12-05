@@ -134,26 +134,34 @@ gives +7.9% over no sharing in stormy weather.
 [Equinox](https://arxiv.org/abs/2604.19958) (Erol & Mahajan, Georgia Tech, April 2026) prices each
 satellite's work from its battery, temperature and queue, runs work only when it's worth that
 price, and hops leftover jobs one step over a laser link to a cheaper neighbor. It reports 20% more
-useful work than a priority baseline. We rebuilt it from the paper in `fleet.py` (mode `equinox`),
-setting every unclear choice in its favor, and ran it on the same orbits, jobs and weather
-(`equinox_test.py`; AI1 specs, 53°, 6 runs per weather). Gain over satellites working alone with our
-battery rules, calm / moderate / big storm:
+useful work than a priority baseline. We rebuilt it from the paper in `fleet.py`, setting every
+unclear choice in its favor, in two versions:
 
-| Case | Ours | Equinox | Ours vs. Equinox, runs won |
-| --- | --- | --- | --- |
-| Made-up jobs, 12 satellites | +3.4 / +3.2 / +2.6% | +0.7 / +0.5 / +0.2% | 17 of 18 |
-| Made-up jobs, 48 satellites | +4.6 / +4.4 / +3.8% | +1.7 / +1.9 / +0.6% | 18 of 18 |
-| Made-up jobs, 48 satellites, aging fleet | +4.0 / +3.9 / +3.6% | +1.8 / +1.5 / +0.0% | 18 of 18 |
-| Real AI jobs, 12 satellites | +6.3 / +7.9 / +7.8% | +2.8 / +3.3 / −8.4% | 17 of 18 |
-| Real AI jobs, 48 satellites | +8.9 / +7.5 / +5.6% | +3.8 / +1.2 / −5.7% | 18 of 18 |
+- **Equinox** (mode `equinox`): faithful to the paper. A job hops only when the neighbor is cheaper.
+- **Equinox + load sharing** (mode `equinox_lb`): a job also hops to any neighbor with room when its
+  own satellite is full. One of the paper's authors pointed out that their published settings were
+  tuned for their own setup and suggested this change for ours.
 
-Ours won 140 of 144 paired runs across all cases, and no battery went below its floor under either.
-Two reasons: ours plans ahead for the next shadow instead of reacting as the battery drops, and it
-steers error-sensitive work out of the South Atlantic Anomaly, which Equinox doesn't model, so long
-real jobs lose much more to restarts under Equinox in big storms. Raising Equinox's job value from 4
-to 8 narrows the big-storm gap to +1% (4 of 6 runs). **Caveats:** this is our rebuild, not their
-code; Equinox was designed for short Earth-observation inference tasks, not long AI jobs; and our
-"working alone" baseline already plans for shadow, unlike the priority baseline in their paper.
+Both ran on the same orbits, jobs and weather (`equinox_test.py`; AI1 specs, 53°, 6 runs per
+weather). Gain over satellites working alone with our battery rules, calm / moderate / big storm:
+
+| Case | Ours | Equinox | Equinox + load sharing | Runs ours won (vs. Equinox / vs. +LB) |
+| --- | --- | --- | --- | --- |
+| Made-up jobs, 12 satellites | +3.4 / +3.2 / +2.6% | +0.7 / +1.0 / −0.4% | +2.7 / +2.8 / +2.7% | 18 / 13 of 18 |
+| Made-up jobs, 48 satellites | +4.6 / +4.4 / +3.8% | +1.8 / +1.6 / +0.9% | +4.1 / +3.5 / +1.9% | 18 / 17 of 18 |
+| Made-up jobs, 12 satellites, aging | +3.5 / +2.7 / +2.0% | +1.1 / +0.7 / −0.2% | +3.0 / +2.0 / +0.4% | 18 / 13 of 18 |
+| Made-up jobs, 48 satellites, aging | +4.0 / +3.9 / +3.6% | +1.7 / +1.5 / +0.5% | +3.7 / +3.5 / +1.2% | 18 / 14 of 18 |
+| Real AI jobs, 12 satellites | +6.3 / +7.9 / +7.8% | +3.0 / +3.3 / −5.4% | +6.0 / +4.5 / −6.2% | 18 / 14 of 18 |
+| Real AI jobs, 48 satellites | +8.9 / +7.5 / +5.6% | +4.6 / +0.6 / −4.8% | +7.7 / +2.6 / −4.1% | 17 / 16 of 18 |
+
+Across all 144 paired runs (including Equinox job values 2 and 8), ours beat Equinox in **142** and
+Equinox + load sharing in **117**; no battery went below its floor under any of them. Load sharing
+closes most of the gap in calm weather (ours leads by 0.3–1%). In big storms on real jobs ours
+still leads by 10–15%: ours plans ahead for the next shadow and steers error-sensitive work out of
+the South Atlantic Anomaly, which Equinox doesn't model, so long jobs lose much more to restarts.
+**Caveats:** this is our rebuild, not their code; Equinox was designed for short Earth-observation
+inference tasks, not long AI jobs; and our "working alone" baseline already plans for shadow, unlike
+the priority baseline in their paper.
 
 ### 7. Money saved at launch: less battery to fly
 

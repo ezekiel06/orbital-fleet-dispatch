@@ -83,16 +83,17 @@ tbody th{font-weight:400;color:var(--soft);text-align:left}
 </section>
 <section class="panel" id="eqxbox" style="display:none;flex-direction:column;gap:12px">
 <p class="eyebrow mono">HEAD TO HEAD · EQUINOX (GEORGIA TECH, 2026) · AI1 SPECS · 53° ORBIT</p>
-<h2>Ours vs. Equinox, a published orbital scheduler</h2>
+<h2>Ours vs. Equinox, a published orbital scheduler (two versions)</h2>
 <p class="muted" style="margin:0;font-size:14px" id="eqxlead"></p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft)" aria-hidden="true">
 <span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:#D97706;display:inline-block"></i>Ours</span>
 <span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:#3B82F6;display:inline-block"></i>Equinox</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:#14B8A6;display:inline-block"></i>Equinox + load sharing</span>
 <span class="muted">Bars: more GPU work than each satellite working alone</span></div>
 <div style="position:relative;overflow-x:auto"><svg id="eqxchart" viewBox="0 0 900 330" style="width:100%;min-width:560px;height:auto;display:block" role="img"></svg>
 <div id="eqxtip" class="mono" style="position:absolute;display:none;pointer-events:none;background:#0B1220;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--text);white-space:nowrap"></div></div>
 <div class="tablebox"><table id="eqxtbl"></table></div>
-<p class="muted" style="margin:0;font-size:14px">Fair test: Equinox rebuilt from its paper (arXiv 2604.19958) inside this simulator, with every unclear choice set in its favor; same orbits, jobs and weather for both; 6 paired runs per case and weather. Caveats: this is a rebuild, not their code, and Equinox was designed for short Earth-imaging tasks rather than long AI jobs.</p>
+<p class="muted" style="margin:0;font-size:14px">Fair test: Equinox rebuilt from its paper (arXiv 2604.19958) inside this simulator, with every unclear choice set in its favor; same orbits, jobs and weather for both; 6 paired runs per case and weather. Equinox + load sharing also hops a job to any neighbor with room when its own satellite is full. Caveats: these are rebuilds, not their code, and Equinox was designed for short Earth-imaging tasks rather than long AI jobs.</p>
 </section>
 <section class="panel" id="valbox" style="display:none;flex-direction:column;gap:12px">
 <p class="eyebrow mono">WHAT THE EXTRA COMPUTING IS WORTH · AT TODAY'S GPU RENTAL PRICES</p>
@@ -287,15 +288,15 @@ function renderHelios(){
 function renderEqx(){
   if(!EQX) return;
   $("eqxbox").style.display="flex";
-  const CASES=[["made-up · 12 sats","Made-up jobs · 12 sats"],["made-up · 48 sats","Made-up jobs · 48 sats"],["made-up · 48 sats · aging","Made-up jobs · 48 sats, aging"],["real jobs · 12 sats","Real AI jobs · 12 sats"],["real jobs · 48 sats","Real AI jobs · 48 sats"]].filter(([k])=>EQX[k]);
-  let wins=0, runs=0; Object.values(EQX).forEach(c=>["LOW","ELEVATED","HIGH"].forEach(w=>{wins+=c[w].ours_wins; runs+=c[w].runs;}));
+  const CASES=[["made-up · 12 sats","Made-up jobs · 12 sats"],["made-up · 48 sats","Made-up jobs · 48 sats"],["made-up · 12 sats · aging","Made-up jobs · 12 sats, aging"],["made-up · 48 sats · aging","Made-up jobs · 48 sats, aging"],["real jobs · 12 sats","Real AI jobs · 12 sats"],["real jobs · 48 sats","Real AI jobs · 48 sats"]].filter(([k])=>EQX[k]);
+  let wins=0, winsLB=0, runs=0; Object.values(EQX).forEach(c=>["LOW","ELEVATED","HIGH"].forEach(w=>{wins+=c[w].ours_wins; winsLB+=(c[w].ours_wins_lb||0); runs+=c[w].runs;}));
   const pct=v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(1)}%`;
   const rw=CASES.map(([k])=>EQX[k][W]);
   const best=rw.reduce((a,b)=>b.ours_vs_equinox>a.ours_vs_equinox?b:a);
-  $("eqxlead").textContent=`Ours won ${wins} of ${runs} matched runs across all tests. ${{LOW:"In calm sun",ELEVATED:"During a moderate storm",HIGH:"During a big storm"}[W]}, ours did ${pct(Math.min(...rw.map(r=>r.ours_vs_equinox)))} to ${pct(Math.max(...rw.map(r=>r.ours_vs_equinox)))} more work than Equinox. Ours plans ahead for Earth's shadow and keeps sensitive work out of the radiation zone, which Equinox doesn't model.`;
+  $("eqxlead").textContent=`Ours beat the paper's Equinox in ${wins} of ${runs} matched runs, and Equinox + load sharing (an author's suggested tweak: also hop jobs off a full satellite) in ${winsLB} of ${runs}. ${{LOW:"In calm sun",ELEVATED:"During a moderate storm",HIGH:"During a big storm"}[W]}, ours did ${pct(Math.min(...rw.map(r=>r.ours_vs_equinox)))} to ${pct(Math.max(...rw.map(r=>r.ours_vs_equinox)))} more work than the paper's Equinox and ${pct(Math.min(...rw.map(r=>r.ours_vs_equinox_lb)))} to ${pct(Math.max(...rw.map(r=>r.ours_vs_equinox_lb)))} vs. the load-sharing version. Ours plans ahead for Earth's shadow and keeps sensitive work out of the radiation zone, which Equinox doesn't model.`;
   // chart: horizontal bars about zero, two per case
-  const L=230, R=860, top=14, rowH=58, bh=18, gap=2;
-  const vals=rw.flatMap(r=>[r.ours_vs_local,r.equinox_vs_local]);
+  const L=230, R=860, top=14, rowH=76, bh=18, gap=2;
+  const vals=rw.flatMap(r=>[r.ours_vs_local,r.equinox_vs_local,r.equinox_lb_vs_local]);
   const lo=Math.min(-2,Math.floor(Math.min(...vals)/2)*2), hi=Math.max(2,Math.ceil(Math.max(...vals)/2)*2);
   const x=v=>L+(v-lo)/(hi-lo)*(R-L), H=top+CASES.length*rowH;
   let g=`<g font-size="12" fill="#9AA6BF" font-family="ui-monospace,Consolas,monospace">`;
@@ -309,15 +310,15 @@ function renderEqx(){
     return `<g class="eqxbar" data-tip="${label}: ${who} ${pct(v)} vs working alone"><rect x="${L}" y="${y-2}" width="${R-L}" height="${bh+4}" fill="transparent"/><path d="${d}" fill="${col}"/><text x="${tx}" y="${y+bh-5}" font-size="12" fill="#C3CCDD" text-anchor="${anc}" font-family="ui-monospace,Consolas,monospace">${pct(v)}</text></g>`;};
   CASES.forEach(([k,label],i)=>{const r=EQX[k][W], y=top+i*rowH;
     g+=`<text x="${L-12}" y="${y+bh+2}" text-anchor="end" font-size="13" fill="#C3CCDD">${label}</text>`;
-    g+=bar(r.ours_vs_local,y,"#D97706",label,"Ours",k)+bar(r.equinox_vs_local,y+bh+gap,"#3B82F6",label,"Equinox",k);});
+    g+=bar(r.ours_vs_local,y,"#D97706",label,"Ours",k)+bar(r.equinox_vs_local,y+bh+gap,"#3B82F6",label,"Equinox",k)+bar(r.equinox_lb_vs_local,y+2*(bh+gap),"#14B8A6",label,"Equinox + load sharing",k);});
   const svg=$("eqxchart"); svg.setAttribute("viewBox",`0 0 900 ${H+28}`); svg.innerHTML=g;
-  svg.setAttribute("aria-label",`Bar chart, ${{LOW:"calm sun",ELEVATED:"moderate storm",HIGH:"big storm"}[W]}: extra GPU work vs working alone for ours and Equinox in each case; details in the table below.`);
+  svg.setAttribute("aria-label",`Bar chart, ${{LOW:"calm sun",ELEVATED:"moderate storm",HIGH:"big storm"}[W]}: extra GPU work vs working alone for ours, Equinox and Equinox with load sharing in each case; details in the table below.`);
   const tip=$("eqxtip");
   svg.querySelectorAll(".eqxbar").forEach(el=>{
     el.addEventListener("mousemove",e=>{const b=svg.parentNode.getBoundingClientRect(); tip.textContent=el.dataset.tip; tip.style.display="block"; tip.style.left=(e.clientX-b.left+12+svg.parentNode.scrollLeft)+"px"; tip.style.top=(e.clientY-b.top-34)+"px";});
     el.addEventListener("mouseleave",()=>{tip.style.display="none";});});
-  $("eqxtbl").innerHTML=`<thead><tr><th scope="col">Case (${NAMES[W].toLowerCase()})</th><th scope="col">Ours vs. alone</th><th scope="col">Equinox vs. alone</th><th scope="col">Ours vs. Equinox</th><th scope="col">Runs ours won</th></tr></thead><tbody>`+
-    CASES.map(([k,label])=>{const r=EQX[k][W]; return `<tr><th scope="row">${label}</th><td class="mono">${pct(r.ours_vs_local)}</td><td class="mono">${pct(r.equinox_vs_local)}</td><td class="mono" style="color:#F5C66B;font-weight:700">${pct(r.ours_vs_equinox)}</td><td class="mono">${r.ours_wins} of ${r.runs}</td></tr>`}).join("")+"</tbody>";
+  $("eqxtbl").innerHTML=`<thead><tr><th scope="col">Case (${NAMES[W].toLowerCase()})</th><th scope="col">Ours vs. alone</th><th scope="col">Equinox vs. alone</th><th scope="col">Equinox + LB vs. alone</th><th scope="col">Ours vs. Equinox</th><th scope="col">Ours vs. Equinox + LB</th><th scope="col">Runs ours won (vs. Eqx / vs. +LB)</th></tr></thead><tbody>`+
+    CASES.map(([k,label])=>{const r=EQX[k][W]; return `<tr><th scope="row">${label}</th><td class="mono">${pct(r.ours_vs_local)}</td><td class="mono">${pct(r.equinox_vs_local)}</td><td class="mono">${pct(r.equinox_lb_vs_local)}</td><td class="mono" style="color:#F5C66B;font-weight:700">${pct(r.ours_vs_equinox)}</td><td class="mono" style="color:#F5C66B;font-weight:700">${pct(r.ours_vs_equinox_lb)}</td><td class="mono">${r.ours_wins} / ${r.ours_wins_lb} of ${r.runs}</td></tr>`}).join("")+"</tbody>";
 }
 function renderScale(){
   if(!SCALE) return;
