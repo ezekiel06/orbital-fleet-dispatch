@@ -230,6 +230,25 @@ A sharing fleet matches a non-sharing fleet's output with **~51 kWh less battery
 On ESA's OPS-SAT anomaly benchmark, a supervised model catches 102 of 113 real problems
 (F1 0.91) vs. 61 for fixed alarm limits, close to the paper's published Random Forest result.
 
+## What we learned
+
+- **Sharing work across a fleet helps only when satellites are squeezed.** On AI1-style specs
+  (tight battery and radiator), sharing adds 3–9% more computing; on Starmind-size specs (360 kWh
+  battery, 140 m² radiator), it adds 1–5%, and nothing when every satellite runs at its 250 kW peak.
+- **Planning ahead beats reacting, but by less than it first looked.** Ours beat the published
+  Equinox scheduler in 142 of 144 runs, but once Equinox also passes work off full satellites, the
+  gap shrinks to small wins in calm weather (117 of 144) and a coin flip at Starmind specs
+  (67 and 72 of 126).
+- **Radiation-aware placement is the one clear edge**, worth 10–15% for long real AI jobs in big
+  solar storms on AI1 specs. At Starmind specs it doesn't hold, and on the dawn-dusk orbit the
+  original Equinox did better there.
+- **Hardware sizing matters more than scheduling.** Battery and radiator size decide whether
+  satellites ever run short, and the simulator's most useful output is checking those sizes
+  (`battery_sizing.py`, `radiator_check.py`) against reported specs.
+
+The project is complete as it stands. The simulator stays open for anyone who wants to plug in
+their own specs.
+
 ## Try it in your browser
 
 `web/index.html` is an interactive sizer: set GPU power, solar, battery, radiator, orbit,
