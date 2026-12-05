@@ -1,0 +1,62 @@
+{
+ "profile": "starmind_30",
+ "rows": [
+  {
+   "kwh": 120,
+   "work_kwh": 16902.5,
+   "lowest_batt": 70.0,
+   "low_min": 0,
+   "share": 0.7836114974501622
+  },
+  {
+   "kwh": 180,
+   "work_kwh": 18135.0,
+   "lowest_batt": 70.0,
+   "low_min": 0,
+   "share": 0.8407510431154381
+  },
+  {
+   "kwh": 240,
+   "work_kwh": 19665.0,
+   "lowest_batt": 70.0,
+   "low_min": 0,
+   "share": 0.911682892906815
+  },
+  {
+   "kwh": 300,
+   "work_kwh": 20792.5,
+   "lowest_batt": 70.0,
+   "low_min": 0,
+   "share": 0.9639545665275846
+  },
+  {
+   "kwh": 360,
+   "work_kwh": 21570.0,
+   "lowest_batt": 72.2,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 420,
+   "work_kwh": 21570.0,
+   "lowest_batt": 76.2,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 480,
+   "work_kwh": 21570.0,
+   "lowest_batt": 79.2,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 600,
+   "work_kwh": 21570.0,
+   "lowest_batt": 82.5,
+   "low_min": 0,
+   "share": 1.0
+  }
+ ],
+ "pick_kwh": 360
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "starmind_sso",
+ "rows": [
+  {
+   "kwh": 120,
+   "work_kwh": 19527.5,
+   "lowest_batt": 70.1,
+   "low_min": 0,
+   "share": 0.9035280508964719
+  },
+  {
+   "kwh": 180,
+   "work_kwh": 21077.5,
+   "lowest_batt": 70.2,
+   "low_min": 0,
+   "share": 0.9752458068247541
+  },
+  {
+   "kwh": 240,
+   "work_kwh": 21612.5,
+   "lowest_batt": 76.8,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 300,
+   "work_kwh": 21612.5,
+   "lowest_batt": 81.4,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 360,
+   "work_kwh": 21612.5,
+   "lowest_batt": 84.5,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 420,
+   "work_kwh": 21612.5,
+   "lowest_batt": 86.7,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 480,
+   "work_kwh": 21612.5,
+   "lowest_batt": 88.4,
+   "low_min": 0,
+   "share": 1.0
+  },
+  {
+   "kwh": 600,
+   "work_kwh": 21612.5,
+   "lowest_batt": 90.7,
+   "low_min": 0,
+   "share": 1.0
+  }
+ ],
+ "pick_kwh": 240
+}
