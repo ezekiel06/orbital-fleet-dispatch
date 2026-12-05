@@ -163,6 +163,35 @@ the South Atlantic Anomaly, which Equinox doesn't model, so long jobs lose much 
 inference tasks, not long AI jobs; and our "working alone" baseline already plans for shadow, unlike
 the priority baseline in their paper.
 
+#### At Starmind specs: the edge mostly disappears
+
+NVIDIA and SpaceX's Starmind satellites are reported at **175 kW average / 250 kW peak** each
+([Satellite Today](https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation), single source), and SpaceX's FCC filing lists
+30° and sun-synchronous orbits. We added both as profiles (`SAT_PROFILE=starmind_30` /
+`starmind_sso`) with parts sized to carry that load: 300 kW solar, a 140 m² two-sided radiator
+(~74 °C at 175 kW with Earth's heat), and the battery `battery_sizing.py` picks — **360 kWh at 30°**
+(smaller ones lose 4–22% of work) and **240 kWh dawn-dusk** (never in shadow most of the year).
+A 110 m² radiator, the AI1 size, would run ~93 °C at 175 kW; staying under 80 °C takes ~129 m² at
+175 kW and ~180 m² at 250 kW. Same head-to-head, gain over working alone, calm / moderate / big storm:
+
+| Case | 30° orbit: Ours | Equinox | Eqx + LB | Dawn-dusk: Ours | Equinox | Eqx + LB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Made-up, 12 sats | +2.1 / +1.8 / +4.1% | +0.7 / +0.5 / +2.6% | +2.0 / +2.0 / +3.2% | +2.3 / +2.6 / +2.9% | +0.5 / +0.2 / +0.2% | +2.3 / +1.9 / +2.2% |
+| Made-up, 48 sats | +2.3 / +2.1 / +2.0% | +1.0 / +0.7 / +0.4% | +2.2 / +2.2 / +2.2% | +2.5 / +2.3 / +2.3% | +0.9 / +0.8 / +0.6% | +2.5 / +2.3 / +1.7% |
+| Made-up, 12 sats, aging | +0.9 / +0.7 / +2.0% | +0.3 / +0.7 / +0.6% | +1.8 / +1.4 / +2.2% | +1.0 / +1.0 / +1.2% | +0.8 / +0.9 / −0.2% | +2.1 / +2.3 / +1.3% |
+| Made-up, 48 sats, aging | +1.1 / +1.2 / +1.2% | +0.9 / +1.0 / +0.1% | +2.2 / +2.0 / +1.2% | +1.3 / +1.6 / +1.5% | +1.0 / +1.0 / +0.2% | +2.4 / +2.2 / +1.9% |
+| Real AI jobs, 12 sats | +3.6 / +1.0 / −0.5% | +1.6 / −0.8 / −3.2% | +2.6 / −2.1 / −0.7% | +6.7 / +4.7 / −3.2% | +4.4 / +3.9 / +0.2% | +3.7 / +2.8 / −4.0% |
+| Real AI jobs, 48 sats | +5.0 / +2.6 / −2.2% | +2.3 / +0.5 / −1.9% | +4.1 / +0.3 / −2.9% | +5.6 / +4.5 / −1.1% | +3.5 / +4.8 / +0.4% | +4.1 / +3.0 / −0.7% |
+| Made-up, 12 sats, 250 kW peak | −0.1 / +0.1 / −1.2% | −1.3 / −1.8 / −4.0% | −0.7 / −0.8 / −3.7% | −0.3 / +0.4 / −0.3% | −1.6 / −1.1 / −4.1% | −1.2 / −0.9 / −3.7% |
+
+Ours beat Equinox in **101 of 126** runs at 30° and **110 of 126** dawn-dusk, but Equinox + load
+sharing in only **67** and **72** — a coin flip. Load sharing wins every aging case. With big
+batteries and radiators, satellites rarely get squeezed, so sharing adds 1–5% instead of 3–9%. In
+big storms on real jobs, every method does about as well as or worse than working alone, and on
+the dawn-dusk orbit the paper's Equinox does best there (+0.2 / +0.4% vs. ours −3.2 / −1.1%).
+Running every satellite at its 250 kW peak, nobody gains from sharing. No battery went below its
+floor in any run (`equinox_starmind_30.json`, `equinox_starmind_sso.json`).
+
 ### 7. Money saved at launch: less battery to fly
 
 A sharing fleet matches a non-sharing fleet's output with **~51 kWh less battery per satellite**
@@ -231,8 +260,10 @@ Then open `dashboard.html`. Quick checks of the core behavior: `pytest -q` (seco
 ```bash
 SAT_PROFILE=ai1_53  python run_all.py --train      # AI1 specs, 53° orbit
 SAT_PROFILE=ai1_sso python run_all.py --train      # AI1 specs, dawn-dusk sun-synchronous
+SAT_PROFILE=starmind_30 python battery_sizing.py   # Starmind specs (175 kW), 30° orbit; also starmind_sso
+TEST_PROFILE=starmind_sso python equinox_test.py   # the Equinox head-to-head at Starmind specs
 SAT_PROFILE=ai1_53 SAT_SCENARIO=aging python fleet_rl.py train   # stress tests:
-                                                    # small_batt | aging | burst150
+                                                    # small_batt | aging | burst150 | peak (250 kW Starmind)
 SAT_PROFILE=ai1_53 SAT_FLEET=6x8 python fleet_rl.py train         # 48 satellites (planes x per plane)
 ```
 
