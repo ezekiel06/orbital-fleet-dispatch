@@ -35,6 +35,22 @@ AI1_SAT = {
     "heat_capacity_j_per_k": 1.9e6,
 }
 
+# SpaceX Starmind AI1 (FCC grant Nov 25, 2026, per Satellite Today): 175 kW average and
+# 250 kW peak compute per satellite, liquid loops + deployable radiators, Starlink-style
+# solar arrays, 30-degree and sun-synchronous shells at 500-1,002 km. Radiator, solar and
+# battery sizes are NOT public; the values below are what the physics needs (see
+# radiator_check.py and battery_sizing.py), not SpaceX figures.
+STARMIND_SAT = {
+    "solar_kw": 300.0,             # >= ~282 kW to run 175 kW through a 35-min shadow every orbit
+    "gpu_max_kw": 175.0,
+    "bus_kw": 5.0,
+    "battery_kwh": float(os.environ.get("SAT_BATTERY_KWH", 360.0 if PROFILE == "starmind_30" else 240.0)),  # battery_sizing.py: 360 kWh at 30 degrees, 240 kWh dawn-dusk
+    "radiator_m2": 280.0,          # 140 m2 panel, both faces: ~74 C at 175 kW with Earth's heat
+    "heat_capacity_j_per_k": 2.8e6,
+    "peak_kw": 250.0,
+}
+AI1_SAT["peak_kw"] = 150.0
+
 ALT_KM = 650.0
 SSO_INC = None  # computed below
 
@@ -54,7 +70,12 @@ ORBITS = {
                "label": "AI1 specs · 53° tilt · 650 km"},
     "ai1_sso": {"alt": ALT_KM, "inc": SSO_INC, "sso": True, "start": (2026, 6, 15),
                 "label": "AI1 specs · dawn-dusk sun-sync · 650 km · June (worst shadow season)"},
+    "starmind_30": {"alt": ALT_KM, "inc": 30.0, "sso": False, "start": None,
+                    "label": "Starmind specs · 30° tilt · 650 km"},
+    "starmind_sso": {"alt": ALT_KM, "inc": SSO_INC, "sso": True, "start": (2026, 6, 15),
+                     "label": "Starmind specs · dawn-dusk sun-sync · 650 km · June (worst shadow season)"},
 }
+SPECS = STARMIND_SAT if PROFILE.startswith("starmind") else AI1_SAT
 
 IS_AI1 = PROFILE in ORBITS
 ORBIT = ORBITS.get(PROFILE)
@@ -80,11 +101,11 @@ if SCENARIO:
 def apply(sat):
     """Overwrite the default satellite numbers in place when an AI1 profile is chosen."""
     if IS_AI1:
-        sat.update(AI1_SAT)
+        sat.update(SPECS)
         if SCENARIO == "small_batt":
-            sat["battery_kwh"] = 120.0
-        elif SCENARIO == "burst150":
-            sat["gpu_max_kw"] = 150.0
+            sat["battery_kwh"] = SPECS["battery_kwh"] / 2
+        elif SCENARIO in ("burst150", "peak"):   # run at the reported peak (150 kW AI1, 250 kW Starmind)
+            sat["gpu_max_kw"] = SPECS["peak_kw"]
     if os.environ.get("SAT_EARTH_VIEW"):  # share of each radiator face's view taken by Earth
         sat["earth_view"] = float(os.environ["SAT_EARTH_VIEW"])
     return sat

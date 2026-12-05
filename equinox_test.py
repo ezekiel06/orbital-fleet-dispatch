@@ -36,6 +36,10 @@ CASES = [  # name, env
     ("made-up · 12 sats · Equinox value 2", {"SAT_FLEET": "3x4", "EQX_VALUE": "2"}),
     ("made-up · 12 sats · Equinox value 8", {"SAT_FLEET": "3x4", "EQX_VALUE": "8"}),
 ]
+if os.environ.get("TEST_PROFILE", "").startswith("starmind"):
+    # Starmind run: drop the value-sensitivity cases, add the 250 kW peak case
+    CASES = CASES[:6] + [("made-up · 12 sats · peak 250 kW", {"SAT_FLEET": "3x4", "SAT_SCENARIO": "peak"})]
+OUT = os.environ.get("TEST_OUT", "equinox_results.json")
 
 WORKER = r'''
 import json, numpy as np, fleet
@@ -58,7 +62,7 @@ print(json.dumps(out))
 
 def run(case):
     name, extra = case
-    env = dict(os.environ, SAT_PROFILE="ai1_53", OMP_NUM_THREADS="1", **extra)
+    env = dict(os.environ, SAT_PROFILE=os.environ.get("TEST_PROFILE", "ai1_53"), OMP_NUM_THREADS="1", **extra)
     p = subprocess.run([sys.executable, "-c", WORKER], capture_output=True, text=True, env=env)
     if p.returncode:
         sys.exit(f"{name}: {p.stderr[-2000:]}")
@@ -67,14 +71,14 @@ def run(case):
 
 def main():
     results = {}
-    with ThreadPoolExecutor(max_workers=2) as ex:
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("TEST_WORKERS", 2))) as ex:
         for (name, _), r in zip(CASES, ex.map(run, CASES)):
             results[name] = r
             print(f"{name:38} " + " | ".join(
                 f"{w}: ours {v['ours_vs_local']:+.1f}%, Equinox {v['equinox_vs_local']:+.1f}% vs alone; "
                 f"ours vs Equinox {v['ours_vs_equinox']:+.1f}% ({v['ours_wins']}/{v['runs']})" for w, v in r.items()), flush=True)
-    json.dump(results, open("equinox_results.json", "w"), indent=1)
-    print("Saved equinox_results.json")
+    json.dump(results, open(OUT, "w"), indent=1)
+    print("Saved", OUT)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ def main():
     results = {}
     for setup in ("", "aging"):
         for n, fleet_shape in SIZES.items():
-            env = dict(os.environ, SAT_PROFILE="ai1_53", SAT_FLEET=fleet_shape, SAT_SCENARIO=setup)
+            env = dict(os.environ, SAT_PROFILE=os.environ.get("TEST_PROFILE", "ai1_53"), SAT_FLEET=fleet_shape, SAT_SCENARIO=setup)
             p = subprocess.run([sys.executable, "-c", WORKER], capture_output=True, text=True, env=env)
             if p.returncode:
                 sys.exit(p.stderr[-2000:])

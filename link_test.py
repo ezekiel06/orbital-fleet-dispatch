@@ -43,7 +43,7 @@ print(json.dumps(out))
 
 
 def run(size, link, gb, move="smart"):
-    env = dict(os.environ, SAT_PROFILE="ai1_53", SAT_FLEET=SIZES[size], SAT_LINK=link, SAT_JOB_GB=str(gb), SAT_MOVE=move,
+    env = dict(os.environ, SAT_PROFILE=os.environ.get("TEST_PROFILE", "ai1_53"), SAT_FLEET=SIZES[size], SAT_LINK=link, SAT_JOB_GB=str(gb), SAT_MOVE=move,
                OMP_NUM_THREADS="1")
     p = subprocess.run([sys.executable, "-c", WORKER], capture_output=True, text=True, env=env)
     if p.returncode:

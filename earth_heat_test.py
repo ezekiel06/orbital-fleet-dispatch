@@ -43,7 +43,7 @@ print(json.dumps(out))
 
 def run(job):
     (name, extra), (vname, v) = job
-    env = dict(os.environ, SAT_PROFILE="ai1_53", OMP_NUM_THREADS="1", SAT_EARTH_VIEW=v, **extra)
+    env = dict(os.environ, SAT_PROFILE=os.environ.get("TEST_PROFILE", "ai1_53"), OMP_NUM_THREADS="1", SAT_EARTH_VIEW=v, **extra)
     p = subprocess.run([sys.executable, "-c", WORKER], capture_output=True, text=True, env=env)
     if p.returncode:
         sys.exit(f"{name}/{vname}: {p.stderr[-2000:]}")

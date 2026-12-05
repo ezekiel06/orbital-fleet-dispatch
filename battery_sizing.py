@@ -17,6 +17,9 @@ import fleet, sat_profile
 from power_thermal import SAT
 
 SIZES = [30, 60, 90, 120, 180, 240, 360]   # kWh
+import os
+if os.environ.get("SAT_PROFILE", "").startswith("starmind"):
+    SIZES = [120, 180, 240, 300, 360, 420, 480, 600]
 SEEDS = range(1, 5)
 MIN = 720
 
