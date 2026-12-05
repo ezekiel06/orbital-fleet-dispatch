@@ -42,6 +42,9 @@ if os.environ.get("TEST_PROFILE", "").startswith("starmind"):
     # Starmind run: drop the value-sensitivity cases, add the 250 kW peak case
     CASES = CASES[:6] + [("made-up · 12 sats · peak 250 kW", {"SAT_FLEET": "3x4", "SAT_SCENARIO": "peak"})]
 OUT = os.environ.get("TEST_OUT", "equinox_results.json")
+if os.environ.get("TEST_CASES"):  # e.g. "0-3" to run a slice (for runs split across time limits)
+    a, b = map(int, os.environ["TEST_CASES"].split("-"))
+    CASES = CASES[a:b]
 
 WORKER = r'''
 import json, numpy as np, fleet

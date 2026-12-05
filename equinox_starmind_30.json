@@ -1,0 +1,604 @@
+{
+ "made-up \u00b7 12 sats": {
+  "LOW": {
+   "ours_vs_local": 2.0688657618720407,
+   "equinox_vs_local": 0.6696988537359911,
+   "ours_vs_equinox": 1.3922072916221349,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.0161832609498664,
+   "ours_vs_equinox_lb": 0.05161047742789545,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 40.5,
+    "fleet": 34.61666666666667,
+    "equinox": 39.949999999999996,
+    "equinox_lb": 33.96666666666666
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 15.166666666666666,
+    "equinox": 209.0,
+    "equinox_lb": 1020.3333333333334
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 1.844821672874808,
+   "equinox_vs_local": 0.5456021934364896,
+   "ours_vs_equinox": 1.2924780866951515,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 1.979089435293857,
+   "ours_vs_equinox_lb": -0.1317904849862661,
+   "ours_wins_lb": 2,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 44.4,
+    "fleet": 37.99999999999999,
+    "equinox": 43.38333333333333,
+    "equinox_lb": 39.03333333333334
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 11.333333333333334,
+    "equinox": 205.0,
+    "equinox_lb": 1004.6666666666666
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": 4.099736305336506,
+   "equinox_vs_local": 2.6234371234085967,
+   "ours_vs_equinox": 1.4434404372361618,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 3.1658456357012033,
+   "ours_vs_equinox_lb": 0.9117290173634163,
+   "ours_wins_lb": 5,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 55.26666666666667,
+    "fleet": 49.75,
+    "equinox": 53.85,
+    "equinox_lb": 48.0
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 6.833333333333333,
+    "equinox": 197.0,
+    "equinox_lb": 937.1666666666666
+   }
+  }
+ },
+ "made-up \u00b7 48 sats": {
+  "LOW": {
+   "ours_vs_local": 2.2944313806167833,
+   "equinox_vs_local": 0.9629423118499273,
+   "ours_vs_equinox": 1.3197268783993485,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.227884500568278,
+   "ours_vs_equinox_lb": 0.06565014107454323,
+   "ours_wins_lb": 3,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 38.86666666666667,
+    "fleet": 34.416666666666664,
+    "equinox": 39.28333333333333,
+    "equinox_lb": 27.683333333333326
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 24.5,
+    "equinox": 1309.1666666666667,
+    "equinox_lb": 4371.5
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 2.135227431335647,
+   "equinox_vs_local": 0.7024914556243396,
+   "ours_vs_equinox": 1.4225059800436388,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.1597160941881284,
+   "ours_vs_equinox_lb": -0.021893394743049965,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 42.9,
+    "fleet": 39.88333333333333,
+    "equinox": 42.63333333333333,
+    "equinox_lb": 30.899999999999995
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 23.666666666666668,
+    "equinox": 1330.1666666666667,
+    "equinox_lb": 4305.333333333333
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": 1.9602337539522747,
+   "equinox_vs_local": 0.4475375279898515,
+   "ours_vs_equinox": 1.5064464824201318,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.2352647339791405,
+   "ours_vs_equinox_lb": -0.2630877336838866,
+   "ours_wins_lb": 2,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 53.13333333333333,
+    "fleet": 50.38333333333333,
+    "equinox": 54.21666666666666,
+    "equinox_lb": 41.8
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 23.166666666666668,
+    "equinox": 1263.8333333333333,
+    "equinox_lb": 4027.6666666666665
+   }
+  }
+ },
+ "made-up \u00b7 12 sats \u00b7 aging": {
+  "LOW": {
+   "ours_vs_local": 0.8619999614590294,
+   "equinox_vs_local": 0.3263652099932346,
+   "ours_vs_equinox": 0.5350105031092751,
+   "ours_wins": 5,
+   "runs": 6,
+   "equinox_lb_vs_local": 1.8052218653801688,
+   "ours_vs_equinox_lb": -0.9283543628713253,
+   "ours_wins_lb": 0,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 39.13333333333333,
+    "fleet": 27.916666666666668,
+    "equinox": 46.03333333333333,
+    "equinox_lb": 41.916666666666664
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 97.66666666666667,
+    "equinox": 328.5,
+    "equinox_lb": 1044.3333333333333
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 0.7307465518114842,
+   "equinox_vs_local": 0.7393559910462126,
+   "ours_vs_equinox": -0.009428595460606964,
+   "ours_wins": 3,
+   "runs": 6,
+   "equinox_lb_vs_local": 1.4071007546131145,
+   "ours_vs_equinox_lb": -0.6690568475359093,
+   "ours_wins_lb": 2,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 41.5,
+    "fleet": 29.53333333333333,
+    "equinox": 48.6,
+    "equinox_lb": 44.23333333333334
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 94.0,
+    "equinox": 329.1666666666667,
+    "equinox_lb": 1027.6666666666667
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": 2.0283811416115975,
+   "equinox_vs_local": 0.5695406866817372,
+   "ours_vs_equinox": 1.45828322004408,
+   "ours_wins": 4,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.197970259121022,
+   "ours_vs_equinox_lb": -0.14553465663376303,
+   "ours_wins_lb": 3,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 48.166666666666664,
+    "fleet": 33.78333333333334,
+    "equinox": 54.583333333333336,
+    "equinox_lb": 53.083333333333336
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 94.0,
+    "equinox": 324.5,
+    "equinox_lb": 968.8333333333334
+   }
+  }
+ },
+ "made-up \u00b7 48 sats \u00b7 aging": {
+  "LOW": {
+   "ours_vs_local": 1.085857327631956,
+   "equinox_vs_local": 0.930683043690043,
+   "ours_vs_equinox": 0.15471556124859176,
+   "ours_wins": 3,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.236506260739572,
+   "ours_vs_equinox_lb": -1.1258491057349607,
+   "ours_wins_lb": 0,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 38.21666666666666,
+    "fleet": 25.55,
+    "equinox": 45.083333333333336,
+    "equinox_lb": 33.56666666666667
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 429.3333333333333,
+    "equinox": 1759.1666666666667,
+    "equinox_lb": 4443.166666666667
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 1.248320197135544,
+   "equinox_vs_local": 1.016454181503538,
+   "ours_vs_equinox": 0.23226867353559796,
+   "ours_wins": 2,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.0234356412678496,
+   "ours_vs_equinox_lb": -0.7584989880861277,
+   "ours_wins_lb": 0,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 41.06666666666666,
+    "fleet": 27.45,
+    "equinox": 46.98333333333334,
+    "equinox_lb": 36.61666666666667
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 411.3333333333333,
+    "equinox": 1780.6666666666667,
+    "equinox_lb": 4379.333333333333
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": 1.2284310944506918,
+   "equinox_vs_local": 0.12889049772175087,
+   "ours_vs_equinox": 1.1041110350538952,
+   "ours_wins": 4,
+   "runs": 6,
+   "equinox_lb_vs_local": 1.1608535903413042,
+   "ours_vs_equinox_lb": 0.07023648103510008,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 49.21666666666667,
+    "fleet": 31.650000000000002,
+    "equinox": 58.26666666666666,
+    "equinox_lb": 47.0
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 389.8333333333333,
+    "equinox": 1688.6666666666667,
+    "equinox_lb": 4094.8333333333335
+   }
+  }
+ },
+ "real jobs \u00b7 12 sats": {
+  "LOW": {
+   "ours_vs_local": 3.5721465374419448,
+   "equinox_vs_local": 1.6304247678973334,
+   "ours_vs_equinox": 1.8814722060965146,
+   "ours_wins": 5,
+   "runs": 6,
+   "equinox_lb_vs_local": 2.632356816249626,
+   "ours_vs_equinox_lb": 1.1100565752961513,
+   "ours_wins_lb": 3,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 9.166666666666666,
+    "fleet": 18.983333333333334,
+    "equinox": 15.416666666666666,
+    "equinox_lb": 18.116666666666667
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 447.0,
+    "equinox": 1204.8333333333333,
+    "equinox_lb": 1945.8333333333333
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 0.976866213899937,
+   "equinox_vs_local": -0.7500979645646517,
+   "ours_vs_equinox": 1.6852255486620356,
+   "ours_wins": 4,
+   "runs": 6,
+   "equinox_lb_vs_local": -2.123052252504713,
+   "ours_vs_equinox_lb": 3.34354294597079,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 9.333333333333334,
+    "fleet": 19.933333333333334,
+    "equinox": 15.966666666666669,
+    "equinox_lb": 15.483333333333334
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 453.0,
+    "equinox": 1195.3333333333333,
+    "equinox_lb": 1869.1666666666667
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": -0.5144828891172775,
+   "equinox_vs_local": -3.19262256834007,
+   "ours_vs_equinox": 2.8402437330998547,
+   "ours_wins": 4,
+   "runs": 6,
+   "equinox_lb_vs_local": -0.7062127771035025,
+   "ours_vs_equinox_lb": 0.06230045097773881,
+   "ours_wins_lb": 3,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 10.416666666666666,
+    "fleet": 21.516666666666666,
+    "equinox": 18.266666666666666,
+    "equinox_lb": 20.066666666666666
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 433.0,
+    "equinox": 1154.3333333333333,
+    "equinox_lb": 1990.0
+   }
+  }
+ },
+ "real jobs \u00b7 48 sats": {
+  "LOW": {
+   "ours_vs_local": 4.986504353519102,
+   "equinox_vs_local": 2.3399954007651362,
+   "ours_vs_equinox": 2.594808614462274,
+   "ours_wins": 5,
+   "runs": 6,
+   "equinox_lb_vs_local": 4.145784823640967,
+   "ours_vs_equinox_lb": 0.8252971579834104,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 8.983333333333333,
+    "fleet": 22.95,
+    "equinox": 19.833333333333332,
+    "equinox_lb": 23.416666666666668
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2330.5,
+    "equinox": 5359.333333333333,
+    "equinox_lb": 8450.333333333334
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 2.590667913518045,
+   "equinox_vs_local": 0.5215982067166947,
+   "ours_vs_equinox": 2.104930302201974,
+   "ours_wins": 5,
+   "runs": 6,
+   "equinox_lb_vs_local": 0.3063082027750833,
+   "ours_vs_equinox_lb": 2.2792148027890664,
+   "ours_wins_lb": 5,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 9.566666666666666,
+    "fleet": 24.683333333333337,
+    "equinox": 21.016666666666666,
+    "equinox_lb": 25.2
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2219.1666666666665,
+    "equinox": 5326.333333333333,
+    "equinox_lb": 8223.0
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": -2.182147987071892,
+   "equinox_vs_local": -1.9350146113069604,
+   "ours_vs_equinox": -0.21913849472090705,
+   "ours_wins": 4,
+   "runs": 6,
+   "equinox_lb_vs_local": -2.8853251116366514,
+   "ours_vs_equinox_lb": 0.7450123112686613,
+   "ours_wins_lb": 4,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 11.233333333333333,
+    "fleet": 26.216666666666665,
+    "equinox": 24.333333333333332,
+    "equinox_lb": 28.333333333333332
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2132.0,
+    "equinox": 5374.666666666667,
+    "equinox_lb": 8057.833333333333
+   }
+  }
+ },
+ "made-up \u00b7 12 sats \u00b7 peak 250 kW": {
+  "LOW": {
+   "ours_vs_local": -0.1438490498873642,
+   "equinox_vs_local": -1.2712150209203334,
+   "ours_vs_equinox": 1.1414216773134145,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": -0.7141358964925033,
+   "ours_vs_equinox_lb": 0.5739779341969193,
+   "ours_wins_lb": 5,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 31.8,
+    "fleet": 31.2,
+    "equinox": 115.76666666666667,
+    "equinox_lb": 114.60000000000001
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2057.5,
+    "equinox": 1484.0,
+    "equinox_lb": 1499.1666666666667
+   }
+  },
+  "ELEVATED": {
+   "ours_vs_local": 0.08375277213998147,
+   "equinox_vs_local": -1.8015280461129546,
+   "ours_vs_equinox": 1.9247109706648076,
+   "ours_wins": 6,
+   "runs": 6,
+   "equinox_lb_vs_local": -0.7806515174404949,
+   "ours_vs_equinox_lb": 0.8741347899001531,
+   "ours_wins_lb": 5,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 32.766666666666666,
+    "fleet": 32.03333333333334,
+    "equinox": 124.23333333333335,
+    "equinox_lb": 122.78333333333332
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2064.3333333333335,
+    "equinox": 1423.3333333333333,
+    "equinox_lb": 1453.5
+   }
+  },
+  "HIGH": {
+   "ours_vs_local": -1.236834761268927,
+   "equinox_vs_local": -3.9836227947182423,
+   "ours_vs_equinox": 2.876045367721207,
+   "ours_wins": 5,
+   "runs": 6,
+   "equinox_lb_vs_local": -3.686599466248719,
+   "ours_vs_equinox_lb": 2.5673620073567327,
+   "ours_wins_lb": 5,
+   "low_batt_min": {
+    "local": 0,
+    "fleet": 0,
+    "equinox": 0,
+    "equinox_lb": 0
+   },
+   "delay": {
+    "local": 33.78333333333333,
+    "fleet": 32.6,
+    "equinox": 155.16666666666666,
+    "equinox_lb": 153.78333333333336
+   },
+   "moves": {
+    "local": 0.0,
+    "fleet": 2076.8333333333335,
+    "equinox": 1242.6666666666667,
+    "equinox_lb": 1258.1666666666667
+   }
+  }
+ }
+}
