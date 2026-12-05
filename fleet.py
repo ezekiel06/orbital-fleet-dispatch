@@ -306,12 +306,12 @@ def simulate(mode, lit, saa, names, weather, minutes, seed):
                 up += gb
             j = by_arrival[nxt]; nxt += 1
             j["state"] = "queued"
-            if mode in ("local", "equinox"):
+            if mode in ("local", "equinox", "equinox_lb"):
                 j["sat"] = rr % len(sats); rr += 1
         mult_weather = ERROR_MULT[weather]
 
         # 2. each satellite's safe budget; drop running jobs that no longer fit
-        if mode == "equinox":
+        if mode in ("equinox", "equinox_lb"):
             qlen = [0] * len(sats)
             for j in jobs:  # the paper's queue holds work deferred within the last 300 s
                 if j["state"] == "queued" and j["sat"] is not None and i - j["arrive"] <= 5:
@@ -336,7 +336,7 @@ def simulate(mode, lit, saa, names, weather, minutes, seed):
             if j["hold"] > 0:
                 j["hold"] -= 1
                 continue
-            if mode in ("local", "equinox"):
+            if mode in ("local", "equinox", "equinox_lb"):
                 tiers = [[j["sat"]]]
             else:
                 allc = list(range(len(sats)))
@@ -366,16 +366,20 @@ def simulate(mode, lit, saa, names, weather, minutes, seed):
                 j["prev"] = None
                 j["sat"] = best; j["state"] = "running"
                 sats[best].running.append(j)
-            elif mode == "equinox" and not j.get("hopped"):
-                # can't run where it is: one hop to the cheapest neighbor, if worth the link cost
+            elif mode in ("equinox", "equinox_lb") and not j.get("hopped"):
+                # can't run where it is: one hop to the cheapest neighbor, if worth the link cost.
+                # equinox_lb (load sharing, suggested by an Equinox author): also hop to any
+                # neighbor with room when the job's own satellite is simply full.
                 here = j["sat"]
                 p_local = eqx_cost(sats[here])
+                full_here = budgets[here] - sum(x["kw"] for x in sats[here].running) < j["kw"] and budgets[here] > 0
                 tgt, p_best = None, None
                 for c, t in enumerate(sats):
                     if c == here or budgets[c] - sum(x["kw"] for x in t.running) < j["kw"]:
                         continue
                     p_n = eqx_cost(t)
-                    if p_n + 0.05 * p_local + 0.10 < p_local and p_n < EQX_VALUE and (p_best is None or p_n < p_best):
+                    cheaper = p_n + 0.05 * p_local + 0.10 < p_local
+                    if (cheaper or (mode == "equinox_lb" and full_here)) and p_n < EQX_VALUE and (p_best is None or p_n < p_best):
                         tgt, p_best = c, p_n
                 if tgt is not None and can_send(here, _state_gb(j)):
                     moves += 1; j["hopped"] = True

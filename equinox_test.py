@@ -10,6 +10,8 @@ Same orbits, same jobs, same weather for all three:
   local    each satellite alone, with our battery-saving rules
   ours     shared queue, best fit, SAA dodging (fleet.py mode "fleet")
   equinox  Equinox's cost-based admission + one-hop offloading
+  equinox_lb  same, plus a hop to any neighbor with room when its own
+           satellite is full (load sharing, suggested by an Equinox author)
 
 Cases (AI1 specs, 53-degree orbit, 6 runs per weather, 12 hours each):
   made-up jobs: 12 and 48 satellites, comfortable and aging fleets
@@ -46,13 +48,16 @@ import json, numpy as np, fleet
 lit, saa, names = fleet.build_fleet_real(720)
 out = {}
 for w in %s:
-    R = {m: [fleet.simulate(m, lit, saa, names, w, 720, s) for s in %s] for m in ("local", "fleet", "equinox")}
+    R = {m: [fleet.simulate(m, lit, saa, names, w, 720, s) for s in %s] for m in ("local", "fleet", "equinox", "equinox_lb")}
     d = {m: [r["delivered_kwh"] for r in v] for m, v in R.items()}
     g = lambda a, b: [x / y - 1 for x, y in zip(d[a], d[b])]
     out[w] = {"ours_vs_local": float(np.mean(g("fleet", "local"))) * 100,
               "equinox_vs_local": float(np.mean(g("equinox", "local"))) * 100,
               "ours_vs_equinox": float(np.mean(g("fleet", "equinox"))) * 100,
               "ours_wins": int(sum(x > 0 for x in g("fleet", "equinox"))), "runs": len(d["fleet"]),
+              "equinox_lb_vs_local": float(np.mean(g("equinox_lb", "local"))) * 100,
+              "ours_vs_equinox_lb": float(np.mean(g("fleet", "equinox_lb"))) * 100,
+              "ours_wins_lb": int(sum(x > 0 for x in g("fleet", "equinox_lb"))),
               "low_batt_min": {m: int(sum(r["sat_minutes_battery_low"] for r in v)) for m, v in R.items()},
               "delay": {m: float(np.mean([r["avg_delay_min"] for r in v])) for m, v in R.items()},
               "moves": {m: float(np.mean([r["moves"] for r in v])) for m, v in R.items()}}
@@ -76,7 +81,7 @@ def main():
             results[name] = r
             print(f"{name:38} " + " | ".join(
                 f"{w}: ours {v['ours_vs_local']:+.1f}%, Equinox {v['equinox_vs_local']:+.1f}% vs alone; "
-                f"ours vs Equinox {v['ours_vs_equinox']:+.1f}% ({v['ours_wins']}/{v['runs']})" for w, v in r.items()), flush=True)
+                f"Eqx+LB {v['equinox_lb_vs_local']:+.1f}%; ours vs Eqx {v['ours_vs_equinox']:+.1f}% ({v['ours_wins']}/{v['runs']}), vs Eqx+LB {v['ours_vs_equinox_lb']:+.1f}% ({v['ours_wins_lb']}/{v['runs']})" for w, v in r.items()), flush=True)
     json.dump(results, open(OUT, "w"), indent=1)
     print("Saved", OUT)
 
